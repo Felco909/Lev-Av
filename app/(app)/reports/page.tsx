@@ -336,6 +336,8 @@ export default function ReportsPage() {
   const [overviewLoading, setOverviewLoading] = useState(false);
   const [overviewError, setOverviewError] = useState(false);
   const [changePeriod, setChangePeriod] = useState<ChangePeriod>('week');
+  // Declared before loadOverviewExtra, which sets it.
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<Date | null>(null);
 
   const loadOverviewExtra = useCallback(async (period: ChangePeriod) => {
     setOverviewLoading(true);
@@ -367,8 +369,7 @@ export default function ReportsPage() {
   const newCarrierDebtsCount = useMemo(() => (debtsData?.carrierDebts ?? []).filter((d: any) => isInChangePeriod(d.tripDate, changePeriod)).length, [debtsData, changePeriod, isInChangePeriod]);
   const newCashGapsCount = useMemo(() => (debtsData?.clientDebts ?? []).filter((d: any) => (d.cashGap || 0) > 0 && isInChangePeriod(d.tripDate, changePeriod)).length, [debtsData, changePeriod, isInChangePeriod]);
 
-  // ═══ Last updated / refresh ═══
-  const [lastUpdatedAt, setLastUpdatedAt] = useState<Date | null>(null);
+  // ═══ Last updated / refresh ═══ (lastUpdatedAt state is declared above loadOverviewExtra)
   const [refreshing, setRefreshing] = useState(false);
   const refreshAll = async () => {
     setRefreshing(true);

@@ -20,9 +20,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className={`${dmSans.variable} ${jakarta.variable} ${jetbrains.variable}`}>
-      <head>
-        <script src="https://apps.abacus.ai/chatllm/appllm-lib.js" />
-      </head>
       <body className="font-sans antialiased">
         <Providers>{children}</Providers>
       </body>
