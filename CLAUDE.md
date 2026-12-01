@@ -1,7 +1,7 @@
 # LevAV_MAIN_SYSTEM — контекст для Claude Code
 
 ## Стек
-Next.js 16.3.8 (App Router) + React 19.2.7 + Prisma 6.7.0 + PostgreSQL, next-auth 4.24.15, TypeScript 5.2.2.
+Next.js 16.4.6 (App Router) + React 19.2.7 + Prisma 6.7.0 + PostgreSQL, next-auth 4.24.15, TypeScript 5.2.2.
 Документы: `docx`, `exceljs`, локальный LibreOffice для PDF (см. ниже).
 Работает на основном ПК, доступ по LAN (статический IP 192.168.0.100), порт 3000.
 
@@ -28,7 +28,7 @@ npm start
 profit = clientRateAmd + totalClientExpensesAmd - carrierRateAmd - totalCarrierExpensesAmd
 ```
 Точка истины: `lib/finance/formulas.ts:66` (`computeTripProfitAmd()`), вызывается из
-`app/(app)/trips/_components/trip-form.tsx:591` (`profitAmd = useMemo(() => computeTripProfitAmd(...))`).
+`app/(app)/trips/_components/trip-form.tsx:640` (`profitAmd = useMemo(() => computeTripProfitAmd(...))`).
 Формула переехала из инлайна в trip-form.tsx в отдельную функцию — используйте
 `computeTripProfitAmd()` как точку истины, а не строку в trip-form.tsx.
 В том же `lib/finance/formulas.ts` — смежные, но НЕ идентичные хелперы (`computeExpeditionProfitAmd`,
@@ -81,11 +81,12 @@ profit = clientRateAmd + totalClientExpensesAmd - carrierRateAmd - totalCarrierE
    Подробности и команды отката: `docs/postgres-windows-service.md`.
 
 ## Данные (Prisma)
-27 моделей в `prisma/schema.prisma`: заявки/рейсы (`Trip`, `VehicleTrip`, `Expense`, `FleetExpense`),
-контрагенты (`Client`, `ClientContact`, `Carrier`, `Supplier`), флот (`Vehicle`, `Driver`,
-`Maintenance`, `FuelRecord`, `TireSet`, `DocumentExpiry`, `DriverVehicleHistory`), финансы
-(`Payment`, `TripHistory`), документы (`DocumentTemplate`, `TripAttachment`, `PartAttachment`),
-закупки (`PartPurchase`, `PartPayment`), сервис (`ServiceRegulation`, `ServiceRecord`), `User`, `Setting`.
+29 моделей в `prisma/schema.prisma`: заявки/рейсы (`Trip`, `VehicleTrip`, `VehicleTripEvent`, `Expense`,
+`FleetExpense`, `RouteTemplate`), контрагенты (`Client`, `ClientContact`, `Carrier`, `Supplier`), флот
+(`Vehicle`, `Driver`, `FuelRecord`, `TireSet`, `DocumentExpiry`, `DriverVehicleHistory`, `CompanyZone`),
+финансы (`Payment`, `TripHistory`), документы (`DocumentTemplate`, `TripAttachment`, `TripDocumentIssue`,
+`PartAttachment`), закупки (`PartPurchase`, `PartPayment`), сервис (`ServiceRegulation`, `ServiceRecord`),
+`User`, `Setting`. (`Maintenance` удалена миграцией `20260809163519_remove_maintenance_model`.)
 
 С 18.07.2026 схема отслеживается через **Prisma Migrate** (`prisma/migrations/0_init/` —
 бейзлайн-миграция от текущего состояния боевой БД, применена через `migrate resolve --applied`
